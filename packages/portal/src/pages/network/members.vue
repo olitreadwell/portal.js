@@ -27,6 +27,7 @@
     />
     <b-container
       v-else
+      class="mb-3"
     >
       <b-row class="justify-content-center">
         <b-col
@@ -53,6 +54,11 @@
               :options-fetched="{ country: countryOptionsFetched, communities: communitiesOptionsFetched }"
               @showDropdown="fetchOptions"
             />
+            <AlertMessage
+              v-else
+              :error="$t('errorMessage.genericUnknownError.description')"
+              data-qa="alert message"
+            />
           </article>
         </b-col>
       </b-row>
@@ -78,6 +84,7 @@
     name: 'NetworkMembersPage',
 
     components: {
+      AlertMessage: () => import('@/components/generic/AlertMessage'),
       ContentHeader,
       ErrorMessage: () => import('@/components/error/ErrorMessage'),
       LoadingSpinner,
@@ -163,7 +170,7 @@
           locale: this.$i18n.localeProperties.iso,
           preview: this.$route.query.mode === 'preview'
         };
-        const pageResponse = await this.$contentful.query(staticPageGraphql, variables);
+        const pageResponse = await this.$contentful.query(staticPageGraphql, variables).catch(() => {});
         const pageEntry = pageResponse?.data?.staticPageCollection?.items?.[0];
         if (pageEntry) {
           this.name = pageEntry.name;
@@ -180,10 +187,15 @@
           skip: this.skip
         };
 
-        const peopleResponse = await this.$contentful.query(contactsGraphql, variables);
+        const peopleResponse = await this.$contentful.query(contactsGraphql, variables).catch(() => {});
 
-        this.people = peopleResponse?.data?.zohoContactCollection?.items;
-        this.total = peopleResponse?.data?.zohoContactCollection?.total;
+        if (peopleResponse?.data?.zohoContactCollection) {
+          this.people = peopleResponse.data.zohoContactCollection.items;
+          this.total = peopleResponse.data.zohoContactCollection.total;
+        } else {
+          this.people = undefined;
+          this.total = undefined;
+        }
       },
       resetFilterOptions() {
         this.countries = [];
@@ -222,7 +234,7 @@
             ...variables,
             limit,
             skip
-          });
+          }).catch(() => {});
 
           const collection = response?.data?.zohoContactCollection;
           const items = collection?.items || [];
