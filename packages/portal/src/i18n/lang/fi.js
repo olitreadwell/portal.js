@@ -1199,6 +1199,11 @@ export default {
   "pagination": {
     "label": "Sivunumerointi"
   },
+  "person": {
+    "roleChair": "Puheenjohtaja",
+    "roleTreasurer": "Rahastonhoitaja",
+    "roleViceChair": "Varapuheenjohtaja"
+  },
   "provider": {
     "linkText": "Katso tarjoavan laitoksen verkkosivustolta",
     "providedBy": "Tämän aineisto tarjoaa ja ylläpitää {provider}",

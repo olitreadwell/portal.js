@@ -1199,6 +1199,11 @@ export default {
   "pagination": {
     "label": "Paginering"
   },
+  "person": {
+    "roleChair": "Voorzitter",
+    "roleTreasurer": "Penningmeester",
+    "roleViceChair": "Vicevoorzitter"
+  },
   "provider": {
     "linkText": "Bekijk op de website van de deelnemende erfgoedorganisatie",
     "providedBy": "Dit item wordt geleverd en onderhouden door {provider}",

@@ -1199,6 +1199,11 @@ export default {
   "pagination": {
     "label": "Paginare"
   },
+  "person": {
+    "roleChair": "Președinte",
+    "roleTreasurer": "Trezorier",
+    "roleViceChair": "Vicepreședinte"
+  },
   "provider": {
     "linkText": "Vizualizează pe site-ul instituție furnizoare",
     "providedBy": "Acest resursă culturală este furnizat și întreținut de {provider}",

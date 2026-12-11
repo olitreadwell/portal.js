@@ -1199,6 +1199,11 @@ export default {
   "pagination": {
     "label": "Пагинация"
   },
+  "person": {
+    "roleChair": "Председател",
+    "roleTreasurer": "Касиер",
+    "roleViceChair": "Заместник-председател"
+  },
   "provider": {
     "linkText": "Вижте на уебсайта на доставчик на данни",
     "providedBy": "Този обект се предоставя и поддържа от {provider}",

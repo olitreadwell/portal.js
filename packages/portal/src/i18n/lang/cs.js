@@ -1199,6 +1199,11 @@ export default {
   "pagination": {
     "label": "Stránkování"
   },
+  "person": {
+    "roleChair": "Předseda",
+    "roleTreasurer": "Pokladník",
+    "roleViceChair": "Místopředseda"
+  },
   "provider": {
     "linkText": "Zobrazit na webu poskytující instituce",
     "providedBy": "Tuto položku poskytuje a spravuje {provider}",

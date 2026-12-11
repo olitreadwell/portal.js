@@ -1199,6 +1199,11 @@ export default {
   "pagination": {
     "label": "Paginação"
   },
+  "person": {
+    "roleChair": "Presidente",
+    "roleTreasurer": "Tesoureiro",
+    "roleViceChair": "Vice-presidente"
+  },
   "provider": {
     "linkText": "Veja no site da instituição fornecedora",
     "providedBy": "Este item é fornecido e mantido por {provider}",
